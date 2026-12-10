@@ -71,8 +71,9 @@ namespace clas12 {
       setRun(runNb);
       std::cout<<"qadb_reader::getChargeForRunlist Reading Run "<<_runNb<<std::endl;
       int evNb=-1;
-      //files go in increments of 5, hope this doesn't change
-      for(int fileNb=0; fileNb<=_qa.GetMaxFilenum(_runNb); fileNb+=5) {
+      for(int fileNb=0; fileNb<=_qa.GetMaxFilenum(_runNb); fileNb++) {
+        // skip non-existent bin numbers (required since old QADBs' bin numbers are multiples of 5)
+        if(!_qa.HasBinnum(_runNb, fileNb)) continue;
 	//query the QADB can ready this run/file
 	if(_qa.QueryByFilenum(_runNb,fileNb)) {
 	  
